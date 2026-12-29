@@ -6,7 +6,7 @@ Build a Tokio application that combines ordinary Rust rules with bounded model p
 
 **Experimental · 0.1.0-alpha.1 · Rust 1.85+ · Apache-2.0.** Use this alpha for evaluation. APIs and storage formats may change between prereleases. The PostgreSQL adapter has yet to demonstrate sustained p99 latency within 50 ms and queue delay within 250 ms. Keep production traffic on a qualified system.
 
-[First application](docs/rust/guide.md) · [Recipes](docs/rust/cookbook.md) · [Architecture](docs/rust/architecture.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Reporting problems](SECURITY.md)
+[First application](docs/rust/guide.md) · [Recipes](docs/rust/cookbook.md) · [Architecture](docs/rust/architecture.md) · [API reference](https://docs.rs/hybrid/0.1.0-alpha.1/hybrid/) · [Release notes](https://github.com/DmitryGolitsyn/hybrid/releases/tag/v0.1.0-alpha.1) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Reporting problems](SECURITY.md)
 
 ## Two commands from a checkout
 
@@ -28,7 +28,7 @@ Try changing the critical incident to a minor one. The second assertion now fail
 
 ## Use Hybrid in an application
 
-Follow the [checkout instructions](docs/rust/guide.md) to try the code locally. Once the six packages are published, pin the exact prerelease in your application and keep Cargo.lock under version control.
+Follow the [checkout instructions](docs/rust/guide.md) to try the code locally. To install from [crates.io](https://crates.io/crates/hybrid/0.1.0-alpha.1), pin the exact prerelease in your application and keep Cargo.lock under version control.
 
 ```toml
 [dependencies]

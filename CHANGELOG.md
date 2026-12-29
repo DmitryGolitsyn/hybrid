@@ -1,6 +1,6 @@
 # Rust change log
 
-## 0.1.0-alpha.1 · Unreleased
+## [0.1.0-alpha.1](https://github.com/DmitryGolitsyn/hybrid/releases/tag/v0.1.0-alpha.1) · 2026-12-29 (UTC)
 
 First experimental Rust release under Apache-2.0. APIs, feature flags and stored data formats may change. Pin this exact version when evaluating it. Use a disposable database for trials.
 
@@ -13,7 +13,6 @@ First experimental Rust release under Apache-2.0. APIs, feature flags and stored
 - Fixed a shutdown race in Host::using. Dropping the last local queue sender after a successful client call could report a critical worker failure.
 - Constrained transitive dependencies for Rust 1.85 applications on Editions 2021 and 2024.
 - Combined receipt reservation and the version-checked preference update for existing rows. Added tests for duplicate delivery, contention and revocation during lock waits.
-
 - Added a runnable asynchronous PostgreSQL example that verifies one durable receipt after reconnect and repeated delivery.
 - Verified recording and replay produce the same result. Added isolated Cargo feature checks to CI.
 

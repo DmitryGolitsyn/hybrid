@@ -34,3 +34,7 @@ sh tools/release/test-postgres.sh
 - Demonstrate that invalid inputs, cancellations and duplicate requests preserve the documented behavior.
 - Keep code and tests independent of working-directory secrets, paid models and external services by default.
 - Identify any change to stored data, the protocol, the minimum Rust version or the public interface. Include migration instructions for incompatible changes.
+
+## Release process
+
+Maintainers can use the [publishing guide](docs/rust/releasing.md) to check a candidate and request a release.
