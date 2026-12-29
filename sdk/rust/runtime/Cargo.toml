@@ -1,0 +1,98 @@
+[package]
+license.workspace = true
+description = "Async Rust components, event routing and bounded model calls on Tokio"
+repository = "https://github.com/DmitryGolitsyn/hybrid"
+readme = "README.md"
+name = "hybrid-runtime"
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.85"
+publish.workspace = true
+
+[dependencies]
+# Bound transitive versions for fresh Rust 1.85 consumers (resolver 2).
+icu_locale_core = { version = "~2.1.1", default-features = false, optional = true }
+
+futures-util = {optional = true, version = "0.3", default-features = false, features = ["std"]}
+futures-core = {version = "0.3", optional = true}
+eventsource-stream = {version = "0.2.3", optional = true}
+tower = {version = "0.5", features = ["util"], optional = true}
+http-body = {version = "1", optional = true}
+tracing = {version = "0.1", default-features = false, features = ["std"], optional = true}
+schemars = { version = "1", optional = true }
+serde_ignored = { version = "0.1", optional = true }
+reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls"], optional = true }
+axum = { version = "0.8", optional = true }
+prometheus-client = { version = "0.23", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+hybrid-core = { path = "../../../crates/hybrid-core", version = "=0.1.0-alpha.1" }
+tokio = { optional = true, version = "1", features = ["rt", "macros", "time", "sync"] }
+tokio-util = { optional = true, version = "0.7", features = ["rt"] }
+opentelemetry = { version = "0.30", features = ["trace","metrics"], default-features = false, optional = true }
+
+[features]
+default = ["tokio"]
+tokio = ["dep:tokio", "dep:tokio-util", "dep:futures-util"]
+agent = ["chat", "provider", "dep:eventsource-stream"]
+provider = ["tokio", "dep:futures-core", "dep:serde", "dep:serde_json", "dep:schemars", "dep:serde_ignored"]
+chat = ["dep:icu_locale_core", "tokio", "dep:reqwest", "dep:serde", "dep:serde_json"]
+service = ["http", "telemetry"]
+http = ["tokio", "dep:tower", "dep:http-body", "dep:axum", "dep:serde", "dep:serde_json", "dep:prometheus-client", "tokio/fs", "tokio/io-util", "tokio/signal", "tokio/net"]
+tracing = ["tokio", "dep:tracing"]
+telemetry = ["tokio", "dep:opentelemetry"]
+
+[dev-dependencies]
+opentelemetry_sdk = { version = "0.30", features = ["testing","trace","metrics"], default-features = false }
+tokio = { version = "1", features = ["test-util","io-util"] }
+
+[[example]]
+name = "question"
+required-features = ["agent"]
+
+[[example]]
+name = "invoice"
+required-features = ["agent"]
+
+[[example]]
+name = "diagnostic"
+required-features = ["agent"]
+
+[[example]]
+name = "hybrid"
+required-features = ["agent"]
+
+[[example]]
+name = "web"
+required-features = ["service"]
+
+[[example]]
+name = "stream"
+required-features = ["agent", "http"]
+
+[[example]]
+name = "offline_agent"
+required-features = ["provider"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "limits"
+required-features = ["tokio"]
+
+[[example]]
+name = "orders"
+required-features = ["tokio"]
+
+[[example]]
+name = "panel"
+required-features = ["tokio"]
+
+[[example]]
+name = "pipeline"
+required-features = ["tokio"]
+
+[[example]]
+name = "triage"
+required-features = ["tokio"]

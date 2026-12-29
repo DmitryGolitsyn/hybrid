@@ -1,0 +1,15 @@
+[package]
+license = "Apache-2.0"
+description = "File recording and replay adapter for the Hybrid choices protocol"
+repository = "https://github.com/DmitryGolitsyn/hybrid"
+readme = "README.md"
+name = "hybrid-recording"
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.85"
+publish.workspace = true
+
+[dependencies]
+hybrid = { default-features = false, path = "..", version = "=0.1.0-alpha.1" }
+serde_json = "1.0"
+sha2 = "0.10"

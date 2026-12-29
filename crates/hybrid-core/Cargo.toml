@@ -1,0 +1,10 @@
+[package]
+license.workspace = true
+description = "Deterministic state transitions and finite budgets for Hybrid Framework"
+repository = "https://github.com/DmitryGolitsyn/hybrid"
+readme = "README.md"
+name = "hybrid-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true

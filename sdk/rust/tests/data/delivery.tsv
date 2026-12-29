@@ -1,0 +1,10 @@
+phase	next	approve	claim	block	lost	missing	applied	conflict	denied	cancel
+Proposed	Idle	Ready	-	Denied	-	-	-	-	-	Cancelled
+Ready	Claim	-	Sending	Denied	-	-	-	-	-	Cancelled
+Sending	Recover	-	-	-	Unknown	-	Applied	Conflict	Denied	Sending
+Unknown	Lookup	-	-	-	-	Review	Applied	Conflict	Denied	Unknown
+Review	Lookup	-	-	-	-	-	Applied	Conflict	Denied	Review
+Applied	Idle	-	-	-	-	-	-	-	-	-
+Conflict	Idle	-	-	-	-	-	-	-	-	-
+Denied	Idle	-	-	-	-	-	-	-	-	-
+Cancelled	Idle	-	-	-	-	-	-	-	-	-
